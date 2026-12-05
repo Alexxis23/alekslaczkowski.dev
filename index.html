@@ -1,44 +1,55 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aleks Łaczkowski — Developer · CV</title>
-  <meta name="description" content="Aleks Łaczkowski — developer. Doświadczenie, wykształcenie, kursy, projekty i CV.">
+  <meta name="description" content="Aleks Łaczkowski — developer. Experience, education, courses, projects and CV.">
   <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://alekslaczkowski.dev/">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://alekslaczkowski.dev/">
   <meta property="og:title" content="Aleks Łaczkowski — Developer · CV">
-  <meta property="og:description" content="Doświadczenie, wykształcenie, kursy, projekty i CV.">
+  <meta property="og:description" content="Experience, education, courses, projects and CV.">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <!--
+    Języki: angielski jest w tym pliku (domyślny),
+    polskie tłumaczenia są w i18n.js pod tymi samymi kluczami data-i18n.
+  -->
+  <script src="i18n.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
 
-  <!-- ===== Nagłówek ===== -->
+  <!-- ===== Header ===== -->
   <header class="top">
-    <a class="logo" href="#main" aria-label="Aleks Łaczkowski, na górę strony">
+    <a class="logo" href="#main" aria-label="Aleks Łaczkowski, back to top" data-i18n-aria="aria.top">
       <span class="logo-mark">AŁ</span>
       <span class="logo-text">Aleks<br>Łaczkowski<br>Developer</span>
     </a>
 
     <div class="top-right">
-      <div class="status-pill" aria-hidden="true">
-        <span class="dot"></span>
-        <span>go run · alekslaczkowski.dev :443</span>
-        <span class="status-sep"></span>
-        <span>Czas: <time id="clock">--:--:--</time></span>
+      <div class="top-row">
+        <div class="status-pill" aria-hidden="true">
+          <span class="dot"></span>
+          <span>go run · alekslaczkowski.dev :443</span>
+          <span class="status-sep"></span>
+          <span><span data-i18n="status.time">Time:</span> <time id="clock">--:--:--</time></span>
+        </div>
+        <div class="lang" role="group" aria-label="Language" data-i18n-aria="aria.lang">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="pl" aria-pressed="false">PL</button>
+        </div>
       </div>
-      <nav class="top-nav" aria-label="Główna nawigacja">
-        <a class="btn" href="#doswiadczenie">Doświadczenie</a>
-        <a class="btn" href="#projekty">Projekty</a>
-        <a class="btn btn-acc" href="#kontakt">Kontakt ↗</a>
+      <nav class="top-nav" aria-label="Main navigation" data-i18n-aria="aria.nav">
+        <a class="btn" href="#experience" data-i18n="nav.experience">Experience</a>
+        <a class="btn" href="#projects" data-i18n="nav.projects">Projects</a>
+        <a class="btn btn-acc" href="#contact" data-i18n="nav.contact">Contact ↗</a>
         <!-- TODO: wrzuć swoje CV jako cv.pdf obok index.html -->
-        <a class="btn btn-dashed" href="cv.pdf" download>Pobierz CV ↓</a>
+        <a class="btn btn-dashed" href="cv.pdf" download data-i18n="btn.cv">Download CV ↓</a>
       </nav>
     </div>
   </header>
@@ -54,49 +65,49 @@
           <p class="eyebrow">01 · main.go · :443 · listening</p>
           <h1>Aleks<br>Łaczkowski<span class="acc">.</span></h1>
           <!-- TODO: jedno-dwa zdania o sobie -->
-          <p class="lead">
-            Developer, obecnie na stażu. Piszę szybkie, proste i niezawodne
-            aplikacje. Tu znajdziesz moje doświadczenie, projekty i CV.
+          <p class="lead" data-i18n="hero.lead">
+            Developer, currently an intern. I write fast, simple and reliable
+            applications. Here you'll find my experience, projects and CV.
           </p>
           <div class="cta">
-            <a href="#doswiadczenie" class="btn btn-acc">Doświadczenie →</a>
-            <a href="#projekty" class="btn">Projekty</a>
+            <a href="#experience" class="btn btn-acc" data-i18n="hero.experience">Experience →</a>
+            <a href="#projects" class="btn" data-i18n="nav.projects">Projects</a>
             <!-- TODO: link do Twojego GitHuba -->
             <a href="https://github.com/Alexxis23" class="btn" target="_blank" rel="noopener">GitHub ↗</a>
-            <a href="cv.pdf" class="btn btn-dashed" download>Pobierz CV ↓</a>
+            <a href="cv.pdf" class="btn btn-dashed" download data-i18n="btn.cv">Download CV ↓</a>
           </div>
-          <a class="hint" href="#o-mnie">Scrolluj ↓</a>
+          <a class="hint" href="#about" data-i18n="hero.scroll">Scroll ↓</a>
         </div>
       </div>
     </section>
 
-    <!-- ===== 02 — O mnie ===== -->
-    <section id="o-mnie" class="section">
+    <!-- ===== 02 — About ===== -->
+    <section id="about" class="section">
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="eyebrow">02 · o mnie · type Developer struct</p>
-          <h2>O mnie<span class="acc">.</span></h2>
+          <p class="eyebrow" data-i18n="about.eyebrow">02 · about · type Developer struct</p>
+          <h2 data-i18n="about.title">About me<span class="acc">.</span></h2>
         </header>
 
         <div class="split">
           <div class="prose reveal">
             <!-- TODO: kilka zdań o sobie -->
-            <p>
-              Tu wpisz kilka zdań o sobie: czym się zajmujesz, co lubisz budować
-              i nad czym aktualnie pracujesz.
+            <p data-i18n="about.p1">
+              Write a few sentences about yourself here: what you do, what you
+              like to build and what you're currently working on.
             </p>
-            <p>
-              Lubię proste rozwiązania, czytelny kod i narzędzia, które nie
-              przeszkadzają w pracy.
+            <p data-i18n="about.p2">
+              I like simple solutions, readable code and tools that stay out of
+              the way.
             </p>
             <dl class="facts">
-              <div><dt>Lokalizacja</dt><dd>Polska</dd></div>
-              <div><dt>Tryb pracy</dt><dd>Zdalnie / hybrydowo</dd></div>
-              <div><dt>Języki</dt><dd>Polski, angielski</dd></div>
+              <div><dt data-i18n="about.location">Location</dt><dd data-i18n="about.locationVal">Poland</dd></div>
+              <div><dt data-i18n="about.mode">Work mode</dt><dd data-i18n="about.modeVal">Remote / hybrid</dd></div>
+              <div><dt data-i18n="about.langs">Languages</dt><dd data-i18n="about.langsVal">Polish, English</dd></div>
             </dl>
           </div>
 
-          <figure class="board reveal" aria-label="Umiejętności">
+          <figure class="board reveal" aria-label="Skills" data-i18n-aria="aria.skills">
             <figcaption class="board-head">
               <span>go test -cover ./skills/...</span>
               <span class="tag">PASS</span>
@@ -115,12 +126,12 @@
       </div>
     </section>
 
-    <!-- ===== 03 — Doświadczenie ===== -->
-    <section id="doswiadczenie" class="section">
+    <!-- ===== 03 — Experience ===== -->
+    <section id="experience" class="section">
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="eyebrow">03 · doświadczenie · git log --graph</p>
-          <h2>Doświadczenie<span class="acc">.</span></h2>
+          <p class="eyebrow" data-i18n="exp.eyebrow">03 · experience · git log --graph</p>
+          <h2 data-i18n="exp.title">Experience<span class="acc">.</span></h2>
         </header>
 
         <div class="board jobs reveal">
@@ -134,19 +145,19 @@
             <div class="job-when">
               <span class="flap">2025.10</span>
               <span class="arrow">→</span>
-              <span class="flap flap-acc">TERAZ</span>
+              <span class="flap flap-acc" data-i18n="exp.now">NOW</span>
             </div>
             <div class="job-main">
               <div class="job-top">
-                <span class="badge badge-acc">Staż</span>
-                <span class="status"><span class="dot"></span>Aktualnie</span>
+                <span class="badge badge-acc" data-i18n="exp.internship">Internship</span>
+                <span class="status"><span class="dot"></span><span data-i18n="exp.current">Current</span></span>
               </div>
-              <h3>Stanowisko, np. Junior Developer</h3>
-              <p class="job-company">Nazwa firmy · Miasto / zdalnie</p>
+              <h3 data-i18n="exp.job1.title">Position, e.g. Junior Developer</h3>
+              <p class="job-company" data-i18n="exp.job1.company">Company name · City / remote</p>
               <ul class="job-points">
-                <li>Czym się zajmujesz na stażu, np. rozwój API w Go.</li>
-                <li>Konkretny efekt, np. skrócenie czasu odpowiedzi o 30%.</li>
-                <li>Z czym pracujesz na co dzień w zespole.</li>
+                <li data-i18n="exp.job1.p1">What you do during the internship, e.g. building APIs in Go.</li>
+                <li data-i18n="exp.job1.p2">A concrete result, e.g. cutting response time by 30%.</li>
+                <li data-i18n="exp.job1.p3">What you work with day to day in the team.</li>
               </ul>
               <ul class="tags">
                 <li>Go</li><li>PostgreSQL</li><li>Docker</li>
@@ -160,18 +171,18 @@
             <div class="job-when">
               <span class="flap">2024.06</span>
               <span class="arrow">→</span>
-              <span class="flap flap-acc">TERAZ</span>
+              <span class="flap flap-acc" data-i18n="exp.now">NOW</span>
             </div>
             <div class="job-main">
               <div class="job-top">
-                <span class="badge">Praca</span>
-                <span class="status"><span class="dot"></span>Aktualnie</span>
+                <span class="badge" data-i18n="exp.job">Job</span>
+                <span class="status"><span class="dot"></span><span data-i18n="exp.current">Current</span></span>
               </div>
-              <h3>Stanowisko</h3>
-              <p class="job-company">Nazwa firmy · Miasto / zdalnie</p>
+              <h3 data-i18n="exp.job2.title">Position</h3>
+              <p class="job-company" data-i18n="exp.job2.company">Company name · City / remote</p>
               <ul class="job-points">
-                <li>Za co odpowiadasz.</li>
-                <li>Najważniejsze osiągnięcie albo projekt.</li>
+                <li data-i18n="exp.job2.p1">What you're responsible for.</li>
+                <li data-i18n="exp.job2.p2">Your key achievement or project.</li>
               </ul>
               <ul class="tags">
                 <li>TypeScript</li><li>React</li>
@@ -190,12 +201,12 @@
             <div class="job-main">
               <div class="job-top">
                 <span class="badge">Freelance</span>
-                <span class="status status-done">Zakończone</span>
+                <span class="status status-done" data-i18n="exp.finished">Finished</span>
               </div>
-              <h3>Wcześniejsze doświadczenie</h3>
-              <p class="job-company">Firma / zlecenia · Miasto</p>
+              <h3 data-i18n="exp.job3.title">Earlier experience</h3>
+              <p class="job-company" data-i18n="exp.job3.company">Company / contracts · City</p>
               <ul class="job-points">
-                <li>Krótki opis tego, co robiłeś.</li>
+                <li data-i18n="exp.job3.p1">A short description of what you did.</li>
               </ul>
               <ul class="tags">
                 <li>HTML</li><li>CSS</li><li>JavaScript</li>
@@ -207,28 +218,28 @@
       </div>
     </section>
 
-    <!-- ===== 04 — Edukacja i kursy ===== -->
-    <section id="edukacja" class="section">
+    <!-- ===== 04 — Education & courses ===== -->
+    <section id="education" class="section">
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="eyebrow">04 · edukacja · import ( … )</p>
-          <h2>Wykształcenie i kursy<span class="acc">.</span></h2>
+          <p class="eyebrow" data-i18n="edu.eyebrow">04 · education · import ( … )</p>
+          <h2 data-i18n="edu.title">Education &amp; courses<span class="acc">.</span></h2>
         </header>
 
         <div class="edu-grid">
           <div class="edu-col reveal">
-            <h3 class="col-title">Wykształcenie</h3>
+            <h3 class="col-title" data-i18n="edu.education">Education</h3>
 
             <!-- TODO: uczelnia -->
             <article class="board edu">
               <div class="board-head">
                 <span>2023 — 2027</span>
-                <span class="tag tag-acc">W trakcie</span>
+                <span class="tag tag-acc" data-i18n="edu.inProgress">In progress</span>
               </div>
               <div class="edu-body">
-                <h4>Nazwa uczelni</h4>
-                <p>Kierunek, np. Informatyka · studia inżynierskie</p>
-                <p class="muted">Specjalizacja, praca dyplomowa albo wyróżnienia.</p>
+                <h4 data-i18n="edu.uni.name">University name</h4>
+                <p data-i18n="edu.uni.field">Field of study, e.g. Computer Science · BSc in Engineering</p>
+                <p class="muted" data-i18n="edu.uni.note">Specialisation, thesis or honours.</p>
               </div>
             </article>
 
@@ -236,52 +247,57 @@
             <article class="board edu">
               <div class="board-head">
                 <span>2019 — 2023</span>
-                <span class="tag">Ukończone</span>
+                <span class="tag" data-i18n="edu.completed">Completed</span>
               </div>
               <div class="edu-body">
-                <h4>Nazwa szkoły</h4>
-                <p>Profil / zawód, np. technik programista</p>
+                <h4 data-i18n="edu.school.name">School name</h4>
+                <p data-i18n="edu.school.field">Profile / vocation, e.g. IT technician</p>
               </div>
             </article>
           </div>
 
           <div class="edu-col reveal">
-            <h3 class="col-title">Kursy i certyfikaty</h3>
+            <h3 class="col-title" data-i18n="edu.courses">Courses &amp; certificates</h3>
 
             <div class="board">
               <div class="board-head">
                 <span>go list -m all</span>
-                <span class="tag">Certyfikaty</span>
+                <span class="tag" data-i18n="edu.certs">Certificates</span>
               </div>
-              <!-- TODO: Twoje kursy; w kolumnie "Certyfikat" wstaw link do certyfikatu -->
+              <!-- TODO: Twoje kursy; w kolumnie "Certificate" wstaw link do certyfikatu -->
               <table class="courses">
                 <thead>
-                  <tr><th>Rok</th><th>Kurs</th><th>Platforma</th><th class="r">Certyfikat</th></tr>
+                  <tr>
+                    <th data-i18n="edu.th.year">Year</th>
+                    <th data-i18n="edu.th.course">Course</th>
+                    <th data-i18n="edu.th.platform">Platform</th>
+                    <th class="r" data-i18n="edu.th.cert">Certificate</th>
+                  </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td><span class="flap">2025</span></td>
-                    <td>Nazwa kursu</td>
-                    <td class="muted">Platforma</td>
-                    <td class="r"><a href="#" target="_blank" rel="noopener">Zobacz ↗</a></td>
+                    <td data-i18n="edu.course">Course name</td>
+                    <td class="muted" data-i18n="edu.platform">Platform</td>
+                    <td class="r"><a href="#" target="_blank" rel="noopener" data-i18n="edu.view">View ↗</a></td>
                   </tr>
                   <tr>
                     <td><span class="flap">2025</span></td>
-                    <td>Nazwa kursu</td>
-                    <td class="muted">Platforma</td>
-                    <td class="r"><a href="#" target="_blank" rel="noopener">Zobacz ↗</a></td>
+                    <td data-i18n="edu.course">Course name</td>
+                    <td class="muted" data-i18n="edu.platform">Platform</td>
+                    <td class="r"><a href="#" target="_blank" rel="noopener" data-i18n="edu.view">View ↗</a></td>
                   </tr>
                   <tr>
                     <td><span class="flap">2024</span></td>
-                    <td>Nazwa kursu</td>
-                    <td class="muted">Platforma</td>
-                    <td class="r"><a href="#" target="_blank" rel="noopener">Zobacz ↗</a></td>
+                    <td data-i18n="edu.course">Course name</td>
+                    <td class="muted" data-i18n="edu.platform">Platform</td>
+                    <td class="r"><a href="#" target="_blank" rel="noopener" data-i18n="edu.view">View ↗</a></td>
                   </tr>
                   <tr>
                     <td><span class="flap">2024</span></td>
-                    <td>Nazwa kursu</td>
-                    <td class="muted">Platforma</td>
-                    <td class="r"><a href="#" target="_blank" rel="noopener">Zobacz ↗</a></td>
+                    <td data-i18n="edu.course">Course name</td>
+                    <td class="muted" data-i18n="edu.platform">Platform</td>
+                    <td class="r"><a href="#" target="_blank" rel="noopener" data-i18n="edu.view">View ↗</a></td>
                   </tr>
                 </tbody>
               </table>
@@ -291,12 +307,12 @@
       </div>
     </section>
 
-    <!-- ===== 05 — Projekty ===== -->
-    <section id="projekty" class="section">
+    <!-- ===== 05 — Projects ===== -->
+    <section id="projects" class="section">
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="eyebrow">05 · projekty · func Projects() []Project</p>
-          <h2>Projekty<span class="acc">.</span></h2>
+          <p class="eyebrow" data-i18n="proj.eyebrow">05 · projects · func Projects() []Project</p>
+          <h2 data-i18n="proj.title">Projects<span class="acc">.</span></h2>
         </header>
 
         <div class="projects">
@@ -307,13 +323,13 @@
               <span class="status"><span class="dot"></span>Live</span>
             </div>
             <div class="card-body">
-              <h3>Nazwa projektu</h3>
-              <p>Krótki opis: jaki problem rozwiązuje i co w nim zrobiłeś.</p>
+              <h3 data-i18n="proj.name">Project name</h3>
+              <p data-i18n="proj.desc">Short description: what problem it solves and what you built.</p>
               <ul class="tags"><li>Go</li><li>PostgreSQL</li></ul>
             </div>
             <div class="card-links">
-              <a href="#" class="btn btn-acc btn-sm" target="_blank" rel="noopener">Strona ↗</a>
-              <a href="https://github.com/Alexxis23" class="btn btn-sm" target="_blank" rel="noopener">Kod ↗</a>
+              <a href="#" class="btn btn-acc btn-sm" target="_blank" rel="noopener" data-i18n="proj.site">Website ↗</a>
+              <a href="https://github.com/Alexxis23" class="btn btn-sm" target="_blank" rel="noopener" data-i18n="proj.code">Code ↗</a>
             </div>
           </article>
 
@@ -324,13 +340,13 @@
               <span class="status"><span class="dot"></span>Live</span>
             </div>
             <div class="card-body">
-              <h3>Nazwa projektu</h3>
-              <p>Krótki opis: jaki problem rozwiązuje i co w nim zrobiłeś.</p>
+              <h3 data-i18n="proj.name">Project name</h3>
+              <p data-i18n="proj.desc">Short description: what problem it solves and what you built.</p>
               <ul class="tags"><li>TypeScript</li><li>React</li></ul>
             </div>
             <div class="card-links">
-              <a href="#" class="btn btn-acc btn-sm" target="_blank" rel="noopener">Strona ↗</a>
-              <a href="https://github.com/Alexxis23" class="btn btn-sm" target="_blank" rel="noopener">Kod ↗</a>
+              <a href="#" class="btn btn-acc btn-sm" target="_blank" rel="noopener" data-i18n="proj.site">Website ↗</a>
+              <a href="https://github.com/Alexxis23" class="btn btn-sm" target="_blank" rel="noopener" data-i18n="proj.code">Code ↗</a>
             </div>
           </article>
 
@@ -341,42 +357,42 @@
             </div>
             <div class="card-body">
               <h3>alekslaczkowski.dev</h3>
-              <p>Ta strona. Czysty HTML, CSS i JS, bez frameworków. Hostowana na Cloudflare.</p>
+              <p data-i18n="proj.this">This site. Plain HTML, CSS and JS, no frameworks. Hosted on Cloudflare.</p>
               <ul class="tags"><li>HTML</li><li>CSS</li><li>Canvas</li></ul>
             </div>
             <div class="card-links">
-              <a href="https://alekslaczkowski.dev" class="btn btn-acc btn-sm">Strona ↗</a>
-              <a href="https://github.com/Alexxis23/alekslaczkowski.dev" class="btn btn-sm" target="_blank" rel="noopener">Kod ↗</a>
+              <a href="https://alekslaczkowski.dev" class="btn btn-acc btn-sm" data-i18n="proj.site">Website ↗</a>
+              <a href="https://github.com/Alexxis23/alekslaczkowski.dev" class="btn btn-sm" target="_blank" rel="noopener" data-i18n="proj.code">Code ↗</a>
             </div>
           </article>
         </div>
 
         <p class="more reveal">
-          <span class="acc">return</span> projects <span class="muted">// więcej:</span>
+          <span class="acc">return</span> projects <span class="muted" data-i18n="proj.more">// more:</span>
           <!-- TODO: link do listy wszystkich projektów -->
-          <a href="https://github.com/Alexxis23?tab=repositories" target="_blank" rel="noopener">wszystkie projekty na GitHubie ↗</a>
+          <a href="https://github.com/Alexxis23?tab=repositories" target="_blank" rel="noopener" data-i18n="proj.all">all projects on GitHub ↗</a>
         </p>
       </div>
     </section>
 
-    <!-- ===== 06 — Kontakt ===== -->
-    <section id="kontakt" class="section contact">
+    <!-- ===== 06 — Contact ===== -->
+    <section id="contact" class="section contact">
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="eyebrow">06 · kontakt · func Contact() error</p>
-          <h2>Zbudujmy coś razem<span class="acc">.</span></h2>
+          <p class="eyebrow" data-i18n="contact.eyebrow">06 · contact · func Contact() error</p>
+          <h2 data-i18n="contact.title">Let's build something together<span class="acc">.</span></h2>
         </header>
 
         <div class="split">
           <div class="reveal">
-            <p class="prose-lead">
-              Szukasz stażysty, juniora albo kogoś do projektu? Napisz,
-              odpowiadam zwykle w ciągu doby.
+            <p class="prose-lead" data-i18n="contact.lead">
+              Looking for an intern, a junior developer or someone for a project?
+              Drop me a line, I usually reply within a day.
             </p>
             <div class="cta">
               <!-- TODO: Twój adres e-mail -->
-              <a href="mailto:kontakt@alekslaczkowski.dev" class="btn btn-acc">Napisz do mnie ↗</a>
-              <a href="cv.pdf" class="btn btn-dashed" download>Pobierz CV ↓</a>
+              <a href="mailto:kontakt@alekslaczkowski.dev" class="btn btn-acc" data-i18n="contact.email">Email me ↗</a>
+              <a href="cv.pdf" class="btn btn-dashed" download data-i18n="btn.cv">Download CV ↓</a>
             </div>
           </div>
 
@@ -389,7 +405,7 @@
               <!-- TODO: Twoje linki -->
               <li><span class="lbl">GitHub</span><a href="https://github.com/Alexxis23" target="_blank" rel="noopener">github.com/Alexxis23 ↗</a></li>
               <li><span class="lbl">CV</span><a href="cv.pdf" download>cv.pdf ↓</a></li>
-              <li><span class="lbl">Projekty</span><a href="#projekty">#projekty</a></li>
+              <li><span class="lbl" data-i18n="nav.projects">Projects</span><a href="#projects">#projects</a></li>
               <li><span class="lbl">E-mail</span><a href="mailto:kontakt@alekslaczkowski.dev">kontakt@alekslaczkowski.dev</a></li>
               <li><span class="lbl">LinkedIn</span><a href="https://www.linkedin.com/" target="_blank" rel="noopener">linkedin.com/in/… ↗</a></li>
             </ul>
@@ -406,16 +422,16 @@
     </div>
   </footer>
 
-  <!-- ===== Dolny pasek postępu ===== -->
-  <nav class="track" aria-label="Sekcje strony">
+  <!-- ===== Bottom progress track ===== -->
+  <nav class="track" aria-label="Page sections" data-i18n-aria="aria.sections">
     <div class="track-line"><div class="track-fill" id="track-fill"></div></div>
     <ol class="track-stops">
       <li><a class="stop" href="#main"><span class="stop-dot"></span><span class="stop-label"><span class="stop-num">01</span><span class="stop-name">main</span></span></a></li>
-      <li><a class="stop" href="#o-mnie"><span class="stop-dot"></span><span class="stop-label"><span class="stop-num">02</span><span class="stop-name">o mnie</span></span></a></li>
-      <li><a class="stop" href="#doswiadczenie"><span class="stop-dot"></span><span class="stop-label"><span class="stop-num">03</span><span class="stop-name">doświadczenie</span></span></a></li>
-      <li><a class="stop" href="#edukacja"><span class="stop-dot"></span><span class="stop-label"><span class="stop-num">04</span><span class="stop-name">edukacja</span></span></a></li>
-      <li><a class="stop" href="#projekty"><span class="stop-dot"></span><span class="stop-label"><span class="stop-num">05</span><span class="stop-name">projekty</span></span></a></li>
-      <li><a class="stop" href="#kontakt"><span class="stop-dot"></span><span class="stop-label"><span class="stop-num">06</span><span class="stop-name">kontakt</span></span></a></li>
+      <li><a class="stop" href="#about"><span class="stop-dot"></span><span class="stop-label"><span class="stop-num">02</span><span class="stop-name" data-i18n="track.about">about</span></span></a></li>
+      <li><a class="stop" href="#experience"><span class="stop-dot"></span><span class="stop-label"><span class="stop-num">03</span><span class="stop-name" data-i18n="track.experience">experience</span></span></a></li>
+      <li><a class="stop" href="#education"><span class="stop-dot"></span><span class="stop-label"><span class="stop-num">04</span><span class="stop-name" data-i18n="track.education">education</span></span></a></li>
+      <li><a class="stop" href="#projects"><span class="stop-dot"></span><span class="stop-label"><span class="stop-num">05</span><span class="stop-name" data-i18n="track.projects">projects</span></span></a></li>
+      <li><a class="stop" href="#contact"><span class="stop-dot"></span><span class="stop-label"><span class="stop-num">06</span><span class="stop-name" data-i18n="track.contact">contact</span></span></a></li>
     </ol>
   </nav>
 

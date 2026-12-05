@@ -24,10 +24,11 @@
   /* ---------- Klapki (split-flap) ---------- */
   const FLAP_CHARS = 'ABCDEFGHIJKLMNOPRSTUWZ0123456789';
 
-  function splitFlap(el) {
-    const text = el.textContent.trim();
+  function splitFlap(el, newText) {
+    const text = newText ?? el.textContent.trim();
     el.textContent = '';
     el.dataset.final = text;
+    delete el.dataset.done;
     const sr = document.createElement('span');
     sr.className = 'sr-only';
     sr.textContent = text;
@@ -62,7 +63,58 @@
     }, 45);
   }
 
-  document.querySelectorAll('.flap').forEach(splitFlap);
+  /* ---------- Język: EN (domyślny, w HTML) / PL (i18n.js) ---------- */
+  const PL = window.I18N_PL || {};
+  const textEls = [...document.querySelectorAll('[data-i18n]')];
+  const ariaEls = [...document.querySelectorAll('[data-i18n-aria]')];
+  const metaDesc = document.querySelector('meta[name="description"]');
+  const EN = new Map();
+  textEls.forEach((el) => EN.set(el, el.classList.contains('flap') ? el.textContent.trim() : el.innerHTML));
+  ariaEls.forEach((el) => EN.set(el, el.getAttribute('aria-label')));
+  const enTitle = document.title;
+  const enDesc = metaDesc ? metaDesc.content : '';
+
+  // Klapki dzielimy na znaki dopiero po zapamiętaniu angielskich tekstów
+  document.querySelectorAll('.flap').forEach((el) => splitFlap(el));
+
+  function setLang(lang, save = true) {
+    const pl = lang === 'pl';
+    textEls.forEach((el) => {
+      const key = el.dataset.i18n;
+      const val = pl ? PL[key] : EN.get(el);
+      if (val === undefined) return;
+      if (el.classList.contains('flap')) {
+        splitFlap(el, val);
+        if (el.closest('.reveal.in')) scramble(el);
+      } else {
+        el.innerHTML = val;
+      }
+    });
+    ariaEls.forEach((el) => {
+      const val = pl ? PL[el.dataset.i18nAria] : EN.get(el);
+      if (val !== undefined) el.setAttribute('aria-label', val);
+    });
+    document.title = pl && PL['meta.title'] ? PL['meta.title'] : enTitle;
+    if (metaDesc) metaDesc.content = pl && PL['meta.description'] ? PL['meta.description'] : enDesc;
+    document.documentElement.lang = pl ? 'pl' : 'en';
+    document.querySelectorAll('.lang-btn').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+    });
+    if (save) {
+      try { localStorage.setItem('lang', lang); } catch (e) { /* tryb prywatny */ }
+    }
+  }
+
+  document.querySelectorAll('.lang-btn').forEach((b) => {
+    b.addEventListener('click', () => setLang(b.dataset.lang));
+  });
+
+  // ?lang=pl w adresie ma pierwszeństwo, potem zapamiętany wybór, domyślnie angielski
+  let initial = new URLSearchParams(location.search).get('lang');
+  if (initial !== 'pl' && initial !== 'en') {
+    try { initial = localStorage.getItem('lang'); } catch (e) { initial = null; }
+  }
+  if (initial === 'pl') setLang('pl', false);
 
   /* ---------- Hero: szkieletowe szafy serwerowe (canvas) ---------- */
   const canvas = document.getElementById('rack');
