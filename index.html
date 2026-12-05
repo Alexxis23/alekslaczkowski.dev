@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aleks Łaczkowski — Portfolio</title>
+  <meta name="description" content="Aleks Łaczkowski — developer. Portfolio, projekty i kontakt.">
+  <link rel="canonical" href="https://alekslaczkowski.dev/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alekslaczkowski.dev/">
+  <meta property="og:title" content="Aleks Łaczkowski — Portfolio">
+  <meta property="og:description" content="Developer. Portfolio, projekty i kontakt.">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="#top" class="logo" aria-label="Strona główna">AŁ<span class="accent">.</span></a>
+      <ul class="nav-links">
+        <li><a href="#o-mnie">O mnie</a></li>
+        <li><a href="#projekty">Projekty</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <p class="eyebrow">Cześć, jestem</p>
+      <h1>Aleks Łaczkowski<span class="accent">.</span></h1>
+      <p class="lead">
+        Developer, który buduje szybkie, proste i dopracowane aplikacje webowe.
+      </p>
+      <div class="cta">
+        <a href="#projekty" class="btn btn-primary">Zobacz projekty</a>
+        <a href="#kontakt" class="btn btn-ghost">Napisz do mnie</a>
+      </div>
+    </section>
+
+    <section id="o-mnie" class="section container">
+      <h2 class="section-title"><span class="num">01</span> O mnie</h2>
+      <div class="about">
+        <p>
+          Tu wpisz kilka zdań o sobie: czym się zajmujesz, co lubisz budować
+          i nad czym aktualnie pracujesz.
+        </p>
+        <p>Technologie, z którymi pracuję:</p>
+        <ul class="tags">
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+          <li>TypeScript</li>
+          <li>React</li>
+          <li>Node.js</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projekty" class="section container">
+      <h2 class="section-title"><span class="num">02</span> Projekty</h2>
+      <div class="projects">
+        <article class="card">
+          <h3>Nazwa projektu</h3>
+          <p>Krótki opis: jaki problem rozwiązuje i co w nim zrobiłeś.</p>
+          <ul class="tags tags-small">
+            <li>React</li>
+            <li>TypeScript</li>
+          </ul>
+          <div class="card-links">
+            <a href="#">Demo</a>
+            <a href="#">Kod</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Nazwa projektu</h3>
+          <p>Krótki opis: jaki problem rozwiązuje i co w nim zrobiłeś.</p>
+          <ul class="tags tags-small">
+            <li>Node.js</li>
+            <li>PostgreSQL</li>
+          </ul>
+          <div class="card-links">
+            <a href="#">Demo</a>
+            <a href="#">Kod</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>alekslaczkowski.dev</h3>
+          <p>Ta strona. Czysty HTML i CSS, bez frameworków, hostowana na Cloudflare.</p>
+          <ul class="tags tags-small">
+            <li>HTML</li>
+            <li>CSS</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://github.com/">Kod</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="kontakt" class="section container contact">
+      <h2 class="section-title"><span class="num">03</span> Kontakt</h2>
+      <p class="lead">
+        Masz pomysł na projekt albo propozycję współpracy? Odezwij się.
+      </p>
+      <div class="cta">
+        <a href="mailto:kontakt@alekslaczkowski.dev" class="btn btn-primary">kontakt@alekslaczkowski.dev</a>
+      </div>
+      <ul class="socials">
+        <li><a href="https://github.com/" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year">2026</span> Aleks Łaczkowski</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
